@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan EMI Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      color: #333;
+      margin-top: 30px;
+    }
+    .calculator {
+      background: #fff;
+      width: 350px;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+    }
+    .result span {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Loan / EMI Calculator</h1>
+  <div class="calculator">
+    <label>Loan Amount:</label><br />
+    <input type="number" id="loanAmount" placeholder="Enter loan amount" /><br />
+
+    <label>Annual Interest Rate (%):</label><br />
+    <input type="number" id="interestRate" placeholder="Enter interest rate" /><br />
+
+    <label>Loan Tenure (Years):</label><br />
+    <input type="number" id="loanTenure" placeholder="Enter tenure in years" /><br />
+
+    <button onclick="calculateEMI()">Calculate EMI</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateEMI() {
+      const P = parseFloat(document.getElementById("loanAmount").value);
+      const R = parseFloat(document.getElementById("interestRate").value) / 12 / 100;
+      const N = parseFloat(document.getElementById("loanTenure").value) * 12;
+
+      if (isNaN(P) || isNaN(R) || isNaN(N) || P <= 0 || R <= 0 || N <= 0) {
+        document.getElementById("result").innerHTML = "⚠️ Please enter valid numbers.";
+        return;
+      }
+
+      const EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+      const totalPayment = EMI * N;
+      const totalInterest = totalPayment - P;
+
+      document.getElementById("result").innerHTML = `
+        <p>💰 Monthly EMI: <span>${EMI.toFixed(2)}</span></p>
+        <p>📊 Total Interest: <span>${totalInterest.toFixed(2)}</span></p>
+        <p>🏁 Total Payment: <span>${totalPayment.toFixed(2)}</span></p>
+      `;
+    }
+  </script>
+</body>
+</html>
